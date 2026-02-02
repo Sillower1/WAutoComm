@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>WAutoComm - Enterprise WhatsApp Messaging Solution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            -webkit-app-region: drag;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .no-drag {
+            -webkit-app-region: no-drag;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen">
+    <div class="min-h-screen p-6">
+        <!-- Header -->
+        <div class="glass-effect rounded-2xl p-6 mb-8">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <img src="../WAutoComm.png" alt="WAutoComm" class="w-16 h-16 rounded-xl">
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">WAutoComm</h1>
+                        <p class="text-white/70 text-sm" data-i18n="app_subtitle">Enterprise Messaging Solution</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <!-- Dil Seçici -->
+                    <div class="flex items-center space-x-2 no-drag">
+                        <button id="lang-tr" class="px-2 py-1 bg-blue-600/20 text-blue-300 rounded hover:bg-blue-600/30 transition-all duration-200 text-xs border border-blue-500/30">TR</button>
+                        <button id="lang-en" class="px-2 py-1 bg-gray-600/20 text-gray-300 rounded hover:bg-gray-600/30 transition-all duration-200 text-xs border border-gray-500/30">EN</button>
+                    </div>
+                    <div id="status-badge" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border bg-yellow-500/20 text-yellow-300 border-yellow-500/30 no-drag">
+                        <div class="w-2 h-2 rounded-full mr-2 bg-yellow-400 animate-pulse-slow"></div>
+                        <span data-i18n="status_connecting">Bağlanıyor...</span>
+                    </div>
+                    <button id="forget-button" class="px-3 py-1 bg-red-600/20 text-red-300 rounded-lg hover:bg-red-600/30 transition-all duration-200 no-drag text-sm border border-red-500/30 flex items-center hidden">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span data-i18n="forget_button">Sıfırla</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code Section -->
+        <div id="qr-section" class="glass-effect rounded-2xl p-8 mb-8 hidden">
+            <div class="text-center">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center justify-center">
+                    <svg class="w-8 h-8 mr-4 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                    </svg>
+                    <span data-i18n="qr_code_title">WhatsApp QR Kodu</span>
+                </h2>
+                <div class="bg-white rounded-xl p-6 inline-block">
+                    <div id="qr-container" class="w-64 h-64 flex items-center justify-center">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
+                    </div>
+                </div>
+                <p class="text-white/80 text-sm mt-4 max-w-md mx-auto" data-i18n="qr_code_description">
+                    WhatsApp uygulamanızla bu QR kodu okutun. Güvenli bağlantı için sadece kendi hesabınızı kullanın.
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Form -->
+        <div class="glass-effect rounded-2xl p-8">
+            <h2 class="text-xl font-bold text-white mb-6 flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                <span data-i18n="send_message_title">Mesaj Gönder</span>
+            </h2>
+            
+            <form id="message-form" class="space-y-6">
+                <!-- File Upload -->
+                <div class="space-y-3">
+                    <label class="block text-sm font-medium text-white/90">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span data-i18n="excel_file_label">Excel Dosyası (.xlsx)</span>
+                    </label>
+                    <div class="flex items-center space-x-3">
+                        <button type="button" id="select-file" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-all duration-200 no-drag font-medium">
+                            <span data-i18n="select_file">Dosya Seç</span>
+                        </button>
+                        <span id="selected-file" class="text-sm text-white/70" data-i18n="no_file_selected">Dosya seçilmedi</span>
+                    </div>
+                    <p class="text-xs text-white/60" data-i18n="excel_file_help">
+                        Excel dosyasında "Telefon" sütunu bulunmalıdır. Desteklenen formatlar: .xlsx, .xls
+                    </p>
+                </div>
+
+                <!-- Phone Numbers -->
+                <div class="space-y-3">
+                    <label class="block text-sm font-medium text-white/90">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        <span data-i18n="manual_phone_label">Manuel Telefon Numaraları</span>
+                    </label>
+                    <textarea id="phone-numbers" rows="3" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none no-drag text-white placeholder-white/50" data-i18n-placeholder="phone_placeholder" placeholder="+905321234567, 05341234567, +905551234567"></textarea>
+                    <p class="text-xs text-white/60" data-i18n="phone_help">
+                        Birden fazla numara için virgül kullanın. Türkiye numaraları otomatik olarak +90 ile formatlanacaktır.
+                    </p>
+                </div>
+
+                <!-- Message -->
+                <div class="space-y-3">
+                    <label class="block text-sm font-medium text-white/90">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                        <span data-i18n="message_content_label">Mesaj İçeriği</span>
+                    </label>
+                    <textarea id="message" rows="6" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none no-drag text-white placeholder-white/50" data-i18n-placeholder="message_placeholder" placeholder="Göndermek istediğiniz mesajı buraya yazın..." required></textarea>
+                </div>
+
+                <!-- Buttons -->
+                <div class="space-y-3">
+                    <button type="submit" id="send-button" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold py-4 px-6 rounded-lg hover:from-green-600 hover:to-green-700 focus:ring-4 focus:ring-green-500/30 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed no-drag text-lg">
+                        <span data-i18n="send_button">Mesaj Gönder</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results -->
+        <div id="results" class="glass-effect rounded-2xl p-8 mt-8 hidden">
+            <h3 class="text-xl font-bold text-white mb-6" data-i18n="results_title">Gönderim Sonuçları</h3>
+            <div id="results-content" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html> 

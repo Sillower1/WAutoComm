@@ -1,0 +1,95 @@
+{
+  "name": "wautocomm-desktop",
+  "version": "1.0.0",
+  "description": "WAutoComm - Enterprise WhatsApp Messaging Solution",
+  "author": "WAutoComm Team",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "build:clean": "electron-builder && del builder-effective-config.yaml",
+    "build:setup-only": "electron-builder && rmdir /s /q win-unpacked && del builder-effective-config.yaml",
+    "launch": "electron .",
+    "pkg": "pkg . --targets node18-win-x64 --output WAutoComm.exe"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.3",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.23.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^37.2.5",
+    "electron-builder": "^24.6.4",
+    "pkg": "^5.8.1"
+  },
+  "build": {
+    "appId": "com.wautocomm.desktop",
+    "productName": "WAutoComm",
+    "directories": {
+      "output": "."
+    },
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/whatsapp-web.js/**/*",
+      "node_modules/puppeteer/**/*",
+      "node_modules/puppeteer-core/**/*",
+      "node_modules/qrcode/**/*",
+      "node_modules/chrome-launcher/**/*",
+      "node_modules/chrome-remote-interface/**/*",
+      "node_modules/.cache/**/*"
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WAutoComm",
+      "perMachine": true,
+      "deleteAppDataOnUninstall": true,
+      "allowElevation": true
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "locales/**/*",
+      "*.png",
+      "*.json",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.icns",
+      "target": "dmg",
+      "darkModeSupport": true,
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSAppleEventsUsageDescription": "This app needs access to system events for WhatsApp functionality",
+        "NSSystemAdministrationUsageDescription": "This app may need system access for proper WhatsApp operation"
+      }
+    },
+                    "win": {
+      "icon": "assets/icon.png",
+      "target": "nsis",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "directories": {
+      "output": ".",
+      "buildResources": "build"
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "target": "AppImage"
+    }
+  }
+}
